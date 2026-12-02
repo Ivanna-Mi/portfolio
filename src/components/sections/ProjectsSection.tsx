@@ -42,6 +42,9 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
     2: "https://technoscape.id/",
     3: "https://fe-eatery.vercel.app/dashboard",
   };
+  const caseReportLinks: Record<number, string> = {
+    3: "https://drive.google.com/file/d/1z5oiW62tq9fTU8y5oZ07ImB6NBoM4SyP/view?usp=sharing",
+  };
   const caseTitles: Record<number, string> = {
     1: "TPM Final Project",
     2: "TechnoScape",
@@ -206,7 +209,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                               {projectDescription}
                             </p>
                           </div>
-                          <div className="flex justify-end mt-auto mb-3">
+                          <div className="flex justify-end gap-4 mt-auto mb-3">
                             {projectLink && (
                               <a
                                 href={projectLink}
@@ -215,6 +218,16 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                                 className="mt-2 inline-block font-mono text-[clamp(7px,0.7vw,9px)] uppercase tracking-[0.08em] text-[#8f1e1e] underline underline-offset-2"
                               >
                                 Open project link
+                              </a>
+                            )}
+                            {caseReportLinks[selectedCase] && (
+                              <a
+                                href={caseReportLinks[selectedCase]}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="mt-2 inline-block font-mono text-[clamp(7px,0.7vw,9px)] uppercase tracking-[0.08em] text-[#8f1e1e] underline underline-offset-2"
+                              >
+                                View project report
                               </a>
                             )}
                           </div>
@@ -342,6 +355,17 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                                     className="mt-2 inline-block font-mono text-[clamp(7px,0.7vw,9px)] uppercase tracking-[0.08em] text-[#8f1e1e] underline underline-offset-2"
                                   >
                                     Open project link
+                                  </a>
+                                )}
+                                {caseReportLinks[selectedCase] && (
+                                  <a
+                                    href={caseReportLinks[selectedCase]}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    onClick={(event) => event.stopPropagation()}
+                                    className="mt-2 inline-block font-mono text-[clamp(7px,0.7vw,9px)] uppercase tracking-[0.08em] text-[#8f1e1e] underline underline-offset-2"
+                                  >
+                                    View project report
                                   </a>
                                 )}
                               </p>

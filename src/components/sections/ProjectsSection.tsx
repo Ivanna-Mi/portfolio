@@ -36,11 +36,15 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
     setMobileDossierPage(0);
   }, [selectedCase]);
 
-  const caseFiles = [1, 2, 3];
+  const caseFiles = [1, 2, 3, 4];
   const caseLinks: Record<number, string> = {
     1: "https://github.com/Ivanna-Mi/TPM-Final-Project",
     2: "https://technoscape.id/",
     3: "https://fe-eatery.vercel.app/dashboard",
+    4: "https://github.com/Ivanna-Mi/sentiment-analysis",
+  };
+  const caseSourceLinks: Record<number, string> = {
+    4: "https://colab.research.google.com/drive/1a9OG7z7hhKa7f2xi3iOSMjuwtThTyqyS?usp=sharing",
   };
   const caseReportLinks: Record<number, string> = {
     3: "https://drive.google.com/file/d/1z5oiW62tq9fTU8y5oZ07ImB6NBoM4SyP/view?usp=sharing",
@@ -49,10 +53,12 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
     1: "TPM Final Project",
     2: "TechnoScape",
     3: "Cafe Management",
+    4: "Twitter Sentiment Analysis",
   };
   const caseThumbnails: Record<number, string> = {
     1: "/case-01-thumbnail.png",
     2: "/case-02-thumbnail.png",
+    4: "/case-04-ss1.png",
   };
   const caseScreenshots: Record<number, string[]> = {
     1: ["/case-01-ss1.png", "/case-01-ss2.png"],
@@ -68,6 +74,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
       "/case-03-ss3.png",
       "/case-03-ss4.png",
     ],
+    4: ["/case-04-ss1.png"],
   };
 
   return (
@@ -84,7 +91,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
           />
         </FadeIn>
 
-        <div className="grid grid-cols-1 items-start gap-8 sm:grid-cols-3 sm:gap-6 lg:gap-10">
+        <div className="grid grid-cols-1 items-start gap-8 sm:grid-cols-3 sm:gap-6 lg:grid-cols-4 lg:gap-10">
           <AnimatePresence mode="popLayout">
             {caseFiles.map((caseNumber, i) => (
               <motion.div
@@ -144,17 +151,30 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                   project?.name ??
                   `Case File 0${selectedCase}`;
                 const projectDescription =
-                  selectedCase === 3
-                    ? "This project was created to fulfill the requirements of a web programming course. I focused on cafe management features designed to make operations easier for the owner and staff."
-                    : selectedCase === 2
-                      ? "This project was created for the TechnoScape 2026 event organized by BNCC. It was developed by a Web Development team consisting of six frontend and five backend developers."
-                      : selectedCase === 1
-                        ? "This project was created in late 2024 as the final project for the TPM program. The program was organized by BNCC."
-                        : "Project details will appear here once this case file is connected to a project.";
+                  selectedCase === 4
+                    ? "This project was created to fulfill the requirements of an artificial intelligence course. I built an AI model to analyze the sentiment of Twitter posts and comments, classifying them as positive, neutral, or negative."
+                    : selectedCase === 3
+                      ? "This project was created to fulfill the requirements of a web programming course. I focused on cafe management features designed to make operations easier for the owner and staff."
+                      : selectedCase === 2
+                        ? "This project was created for the TechnoScape 2026 event organized by BNCC. It was developed by a Web Development team consisting of six frontend and five backend developers."
+                        : selectedCase === 1
+                          ? "This project was created in late 2024 as the final project for the TPM program. The program was organized by BNCC."
+                          : "Project details will appear here once this case file is connected to a project.";
                 const projectLink =
                   caseLinks[selectedCase] ??
                   project?.liveUrl ??
                   project?.githubUrl;
+                const sourceLink = caseSourceLinks[selectedCase];
+                const projectLinkLabel =
+                  selectedCase === 4
+                    ? "View GitHub repository"
+                    : "Open project link";
+                const projectRole =
+                  selectedCase === 3
+                    ? "Backend Developer"
+                    : selectedCase === 4
+                      ? "AI Engineer & Web Developer"
+                      : "Frontend Developer";
                 const projectThumbnail =
                   caseThumbnails[selectedCase] ?? project?.thumbnail;
                 const projectScreenshots = caseScreenshots[selectedCase] ?? [];
@@ -197,9 +217,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                                 {projectName}
                               </h2>
                               <p className="mt-3 font-mono text-[clamp(12px,0.7vw,9px)] uppercase tracking-[0.08em] text-[#514338]">
-                                {selectedCase === 3
-                                  ? "Backend Developer"
-                                  : "Frontend Developer"}
+                                {projectRole}
                               </p>
                             </div>
                           </div>
@@ -209,7 +227,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                               {projectDescription}
                             </p>
                           </div>
-                          <div className="flex justify-end gap-4 mt-auto mb-3">
+                          <div className="mt-auto mb-3 flex flex-wrap justify-end gap-x-4">
                             {projectLink && (
                               <a
                                 href={projectLink}
@@ -217,7 +235,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                                 rel="noreferrer"
                                 className="mt-2 inline-block font-mono text-[clamp(7px,0.7vw,9px)] uppercase tracking-[0.08em] text-[#8f1e1e] underline underline-offset-2"
                               >
-                                Open project link
+                                {projectLinkLabel}
                               </a>
                             )}
                             {caseReportLinks[selectedCase] && (
@@ -228,6 +246,16 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                                 className="mt-2 inline-block font-mono text-[clamp(7px,0.7vw,9px)] uppercase tracking-[0.08em] text-[#8f1e1e] underline underline-offset-2"
                               >
                                 View project report
+                              </a>
+                            )}
+                            {sourceLink && (
+                              <a
+                                href={sourceLink}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="mt-2 inline-block font-mono text-[clamp(7px,0.7vw,9px)] uppercase tracking-[0.08em] text-[#8f1e1e] underline underline-offset-2"
+                              >
+                                Open Colab notebook
                               </a>
                             )}
                           </div>
@@ -306,13 +334,11 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                               <p className="mt-5 font-mono text-[9px] uppercase tracking-[0.12em] text-[#8f1e1e]">
                                 case / 0{selectedCase}
                               </p>
-                              <h2 className="mt-2 font-serif text-[clamp(14px,8vw,22px)] leading-none">
+                              <h2 className="mt-2 break-words font-serif text-[clamp(14px,8vw,22px)] leading-none">
                                 {projectName}
                               </h2>
                               <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.08em] text-[#514338]">
-                                {selectedCase === 3
-                                  ? "Backend Developer"
-                                  : "Frontend Developer"}
+                                {projectRole}
                               </p>
                               <p className="mt-3 font-mono text-[10px] tracking-[0.08em] text-black">
                                 {projectDescription}
@@ -332,9 +358,12 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                                     key={shot}
                                     className="flex aspect-[4/3] items-center justify-center overflow-hidden border-2 border-[#211b17]/60 bg-[#d9c79f]"
                                   >
-                                    {project?.thumbnail ? (
+                                    {(projectScreenshots[shot] ?? project?.thumbnail) ? (
                                       <img
-                                        src={project.thumbnail}
+                                        src={
+                                          projectScreenshots[shot] ??
+                                          project.thumbnail
+                                        }
                                         alt={`${projectName} screenshot ${shot + 1}`}
                                         className="h-full w-full object-cover"
                                       />
@@ -354,7 +383,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                                     rel="noreferrer"
                                     className="mt-2 inline-block font-mono text-[clamp(7px,0.7vw,9px)] uppercase tracking-[0.08em] text-[#8f1e1e] underline underline-offset-2"
                                   >
-                                    Open project link
+                                    {projectLinkLabel}
                                   </a>
                                 )}
                                 {caseReportLinks[selectedCase] && (
@@ -366,6 +395,17 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                                     className="mt-2 inline-block font-mono text-[clamp(7px,0.7vw,9px)] uppercase tracking-[0.08em] text-[#8f1e1e] underline underline-offset-2"
                                   >
                                     View project report
+                                  </a>
+                                )}
+                                {sourceLink && (
+                                  <a
+                                    href={sourceLink}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    onClick={(event) => event.stopPropagation()}
+                                    className="mt-2 inline-block font-mono text-[clamp(7px,0.7vw,9px)] uppercase tracking-[0.08em] text-[#8f1e1e] underline underline-offset-2"
+                                  >
+                                    Open Colab notebook
                                   </a>
                                 )}
                               </p>
